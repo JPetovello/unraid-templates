@@ -37,6 +37,8 @@ Version 3.8.0 introduced a redesigned five-page interface and independent CPU an
 
 Version 3.9.1 aligns Trusted Browsers with the redesigned interface, improves responsive session cards and theme controls, and improves light-theme text contrast.
 
+Version 3.10.0 adds optional RSA key authentication for ONT SSH telemetry. Password authentication remains available. For first-run setup and RSA key mounting, see the dashboard's linked README and Start Here guide.
+
 Optional dashboard authentication uses a username and password and is disabled by default. HTTP Basic remains the default mode. HTTPS browser authentication with remembered sessions is opt-in and requires an HTTPS reverse proxy and a matching public origin.
 
 The Unraid host must have network access to the ONT management IP. SSH access is optional and is required only for advanced telemetry.
@@ -63,6 +65,8 @@ chown -R 99:100 /mnt/user/appdata/x-onu-dashboard
 Fresh installations require no permission changes.</Requires>
 
 <Changes>
+v3.10.0 - Added optional RSA key authentication for ONT telemetry, updated Alpine security packages, and refreshed installation and upgrade instructions. Existing password-based setups can keep their current configuration.
+
 v3.9.1 - Aligned Trusted Browsers with the redesigned dashboard layout and navigation. Added theme selection, improved mobile browser-session controls, and corrected light-theme heading contrast. No Docker configuration, database, or telemetry changes.
 
 v3.9.0 - Added optional HTTPS browser authentication, configurable 1/3/7/14/30-day remembered sessions, Trusted Browsers management and revocation, logout, secure session cookies, CSRF protection, login throttling, and expanded security and regression tests. Existing HTTP Basic authentication remains the default.
@@ -246,7 +250,7 @@ v3.0.0 - Initial public v3 release.
   Name="SSH Password"
   Target="SSH_PASSWORD"
   Default=""
-  Description="SSH password used for advanced telemetry. The value is passed to the container as a Docker environment variable and can be inspected by users with Docker or Unraid host access."
+  Description="ONT SSH password used for advanced telemetry when SSH_KEY_FILE is empty. Docker or Unraid administrators can inspect this environment variable. See the dashboard README for optional RSA setup."
   Type="Variable"
   Display="advanced"
   Required="false"
