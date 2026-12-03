@@ -37,7 +37,7 @@ Version 3.8.0 introduced a redesigned five-page interface and independent CPU an
 
 Version 3.9.1 aligns Trusted Browsers with the redesigned interface, improves responsive session cards and theme controls, and improves light-theme text contrast.
 
-Version 3.10.0 adds optional RSA key authentication for ONT SSH telemetry. Password authentication remains available. For first-run setup and RSA key mounting, see the dashboard's linked README and Start Here guide.
+Version 3.10.0 adds optional RSA key authentication for ONT SSH telemetry. New installs using this template have fields for the private key file, container key path, and passphrase. Leave the RSA fields blank for password authentication. See the dashboard's linked README and Start Here guide for setup.
 
 Optional dashboard authentication uses a username and password and is disabled by default. HTTP Basic remains the default mode. HTTPS browser authentication with remembered sessions is opt-in and requires an HTTPS reverse proxy and a matching public origin.
 
@@ -205,12 +205,46 @@ v3.0.0 - Initial public v3 release.
 <Config
   Name="Enable Advanced SSH Telemetry"
   Target="SSH_ENABLED"
-  Default="false"
+  Default="false|true"
   Description="Enable optional SSH-based advanced telemetry. Core monitoring works without SSH."
   Type="Variable"
   Display="always"
   Required="true"
   Mask="false"
+>false</Config>
+
+<Config
+  Name="SSH RSA Private Key File"
+  Target="/run/secrets/ont_id_rsa"
+  Default=""
+  Mode="ro"
+  Description="Optional RSA setup: enter the full path to the existing private key file on your Unraid host. Use the file without the .pub suffix. The dashboard's UID 99 must be able to read it."
+  Type="Path"
+  Display="always"
+  Required="false"
+  Mask="false"
+/>
+
+<Config
+  Name="SSH RSA Key Container Path"
+  Target="SSH_KEY_FILE"
+  Default=""
+  Description="To use the RSA key file mapped above, enter /run/secrets/ont_id_rsa. Leave this field blank to use SSH Password."
+  Type="Variable"
+  Display="always"
+  Required="false"
+  Mask="false"
+/>
+
+<Config
+  Name="SSH RSA Key Passphrase"
+  Target="SSH_KEY_PASSPHRASE"
+  Default=""
+  Description="Enter the passphrase if your SSH private key is encrypted. Docker or Unraid administrators can inspect this environment variable."
+  Type="Variable"
+  Display="always"
+  Required="false"
+  Mask="true"
 />
 
 <Config
