@@ -214,11 +214,11 @@ v3.0.0 - Initial public v3 release.
 >false</Config>
 
 <Config
-  Name="SSH RSA Private Key File"
+  Name="SSH RSA Private Key File (On Unraid)"
   Target="/run/secrets/ont_id_rsa"
   Default=""
   Mode="ro"
-  Description="Optional RSA setup: enter the full path to the existing private key file on your Unraid host. Use the file without the .pub suffix. The dashboard's UID 99 must be able to read it."
+  Description="Enter the existing private key file on your Unraid host, for example /mnt/user/appdata/x-onu-dashboard-ssh/id_rsa. Docker mounts that file read-only at the Container Path shown below this field. Use the file without the .pub suffix and allow UID 99 to read it."
   Type="Path"
   Display="always"
   Required="false"
@@ -226,10 +226,10 @@ v3.0.0 - Initial public v3 release.
 />
 
 <Config
-  Name="SSH RSA Key Container Path"
+  Name="SSH RSA Key Path (Inside Container)"
   Target="SSH_KEY_FILE"
   Default=""
-  Description="To use the RSA key file mapped above, enter /run/secrets/ont_id_rsa. Leave this field blank to use SSH Password."
+  Description="Enter /run/secrets/ont_id_rsa, the Container Path shown under the private key file above. The dashboard reads the mounted key at that path. Leave this field blank to use SSH Password."
   Type="Variable"
   Display="always"
   Required="false"
