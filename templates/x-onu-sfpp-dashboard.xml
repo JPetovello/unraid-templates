@@ -39,6 +39,8 @@ Version 3.9.1 aligns Trusted Browsers with the redesigned interface, improves re
 
 Version 3.10.0 adds optional RSA key authentication for ONT SSH telemetry. New installs using this template have fields for the private key file, container key path, and passphrase. Leave the RSA fields blank for password authentication. See the dashboard's linked README and Start Here guide for setup.
 
+Versions 3.10.1 through 3.10.4 improve reliability, authentication security, historical charts, and the browser interface. The dashboard now includes a browser favicon and displays the installed version in all six non-login page footers.
+
 Optional dashboard authentication uses a username and password and is disabled by default. HTTP Basic remains the default mode. HTTPS browser authentication with remembered sessions is opt-in and requires an HTTPS reverse proxy and a matching public origin.
 
 The Unraid host must have network access to the ONT management IP. SSH access is optional and is required only for advanced telemetry.
@@ -65,6 +67,14 @@ chown -R 99:100 /mnt/user/appdata/x-onu-dashboard
 Fresh installations require no permission changes.</Requires>
 
 <Changes>
+v3.10.4 - Added the installed version footer to Trusted Browsers and upgraded all six GitHub Actions dependencies to Node.js 24 while retaining commit-hash pinning and security checks.
+
+v3.10.3 - Added automatic installed-version display to the five primary dashboard page footers.
+
+v3.10.2 - Added the dashboard browser favicon across all seven interface pages.
+
+v3.10.1 - Improved authentication security, SSH telemetry reliability, alert persistence, notification credential handling, retention cleanup, historical chart accuracy, and RSA setup documentation.
+
 v3.10.0 - Added optional RSA key authentication for ONT telemetry, updated Alpine security packages, and refreshed installation and upgrade instructions. Existing password-based setups can keep their current configuration.
 
 v3.9.1 - Aligned Trusted Browsers with the redesigned dashboard layout and navigation. Added theme selection, improved mobile browser-session controls, and corrected light-theme heading contrast. No Docker configuration, database, or telemetry changes.
